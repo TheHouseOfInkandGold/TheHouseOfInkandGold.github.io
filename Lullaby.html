@@ -133,19 +133,103 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, #d6b15c, transparent);
     }
-    .player-wrap {
+        .player-wrap {
       margin: 0 auto 24px auto;
-      padding: 14px 16px;
-      background: rgba(15, 43, 82, 0.75);
-      border: 1px solid rgba(214, 177, 92, 0.45);
-      border-radius: 8px;
+      padding: 16px 18px;
+      background: linear-gradient(180deg, rgba(16, 46, 86, 0.85) 0%, rgba(9, 27, 54, 0.9) 100%);
+      border: 1px solid rgba(214, 177, 92, 0.55);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 243, 204, 0.2), 0 8px 24px rgba(2, 8, 18, 0.45);
     }
-    audio {
+    .custom-player {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid #f2da96;
+      background: linear-gradient(135deg, #f3d78a 0%, #b58932 100%);
+      color: #071426;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(200, 157, 66, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .play-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 18px rgba(229, 195, 112, 0.5);
+    }
+    .progress-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      height: 38px;
-      border-radius: 6px;
-      display: block;
+      height: 5px;
+      background: rgba(214, 177, 92, 0.25);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
     }
+    .seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f5df9e;
+      border: 2px solid #071426;
+      box-shadow: 0 0 8px rgba(235, 208, 137, 0.8);
+      cursor: pointer;
+    }
+    .seek-bar::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f5df9e;
+      border: 2px solid #071426;
+      box-shadow: 0 0 8px rgba(235, 208, 137, 0.8);
+      cursor: pointer;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: #9eb6d8;
+    }
+    .mute-btn {
+      background: none;
+      border: 1px solid rgba(214, 177, 92, 0.35);
+      border-radius: 6px;
+      color: #ebd089;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .mute-btn:hover {
+      border-color: #f3d78a;
+      background: rgba(214, 177, 92, 0.12);
+    }
+
     .lyrics {
       margin: 0 auto 26px auto;
       padding: 18px 16px;
@@ -237,15 +321,26 @@
 
     <div class="divider">&#10022;</div>
 
-    <div class="player-wrap" id="player-box">
-      <p id="play-hint" style="font-size: 12px; color: #ebd089; margin-bottom: 8px; letter-spacing: 1px;">
+        <div class="player-wrap" id="player-box">
+      <p id="play-hint" style="font-size: 12px; color: #ebd089; margin-bottom: 10px; letter-spacing: 1px;">
         &#10022; Tap anywhere or press Play to listen &#10022;
       </p>
-      <audio id="lullaby-player" controls autoplay preload="auto">
+      <audio id="lullaby-player" autoplay preload="auto">
         <source src="Ma_Petite_Corbelle.mp3" type="audio/mpeg">
-        Your browser does not support the audio player.
       </audio>
+      <div class="custom-player">
+        <button class="play-btn" id="play-toggle" type="button" aria-label="Play or Pause">&#9654;</button>
+        <div class="progress-area">
+          <input class="seek-bar" id="seek-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+          <div class="time-row">
+            <span id="current-time">0:00</span>
+            <span id="total-time">2:48</span>
+          </div>
+        </div>
+        <button class="mute-btn" id="mute-toggle" type="button" aria-label="Mute or Unmute">&#128266;</button>
+      </div>
     </div>
+
 
 
     <div class="lyrics">
@@ -313,25 +408,76 @@
     </footer>
   </main>
 
-  <script>
+   <script>
     (function () {
       var player = document.getElementById("lullaby-player");
       var hint = document.getElementById("play-hint");
+      var playBtn = document.getElementById("play-toggle");
+      var seekBar = document.getElementById("seek-bar");
+      var curTime = document.getElementById("current-time");
+      var totTime = document.getElementById("total-time");
+      var muteBtn = document.getElementById("mute-toggle");
 
-      function hideHint() {
-        if (hint) hint.style.display = "none";
+      function formatTime(sec) {
+        if (!isFinite(sec)) return "0:00";
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ":" + (s < 10 ? "0" : "") + s;
       }
 
-      player.addEventListener("play", hideHint);
+      function syncState() {
+        if (player.paused) {
+          playBtn.innerHTML = "&#9654;";
+        } else {
+          playBtn.innerHTML = "&#10074;&#10074;";
+          if (hint) hint.style.display = "none";
+        }
+      }
+
+      player.addEventListener("loadedmetadata", function () {
+        totTime.textContent = formatTime(player.duration);
+        seekBar.max = player.duration || 100;
+      });
+
+      player.addEventListener("timeupdate", function () {
+        curTime.textContent = formatTime(player.currentTime);
+        if (!seekBar.matches(":active")) {
+          seekBar.value = player.currentTime;
+        }
+      });
+
+      player.addEventListener("play", syncState);
+      player.addEventListener("pause", syncState);
+      player.addEventListener("ended", syncState);
+
+      playBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (player.paused) {
+          player.play();
+        } else {
+          player.pause();
+        }
+      });
+
+      seekBar.addEventListener("input", function () {
+        player.currentTime = seekBar.value;
+      });
+
+      muteBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        player.muted = !player.muted;
+        muteBtn.innerHTML = player.muted ? "&#128263;" : "&#128266;";
+      });
 
       function startAudio() {
-        player.play().then(hideHint).catch(function () {});
+        player.play().then(syncState).catch(function () {});
       }
 
       startAudio();
       document.addEventListener("pointerdown", startAudio, { once: true });
     })();
   </script>
+
 
 </body>
 </html>
