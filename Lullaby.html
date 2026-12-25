@@ -141,14 +141,15 @@
       border-radius: 10px;
       box-shadow: inset 0 1px 0 rgba(255, 243, 204, 0.2), 0 8px 24px rgba(2, 8, 18, 0.45);
     }
-    .custom-player {
+       .custom-player {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      width: 100%;
     }
     .play-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
       border-radius: 50%;
       border: 1px solid #f2da96;
@@ -167,8 +168,8 @@
       box-shadow: 0 6px 18px rgba(229, 195, 112, 0.5);
     }
     .play-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       fill: #071426;
       display: block;
     }
@@ -177,6 +178,7 @@
     }
     .progress-area {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -233,29 +235,41 @@
       line-height: 1;
     }
     .mute-btn {
-      background: none;
-      border: 1px solid rgba(214, 177, 92, 0.35);
+      background: rgba(15, 43, 82, 0.5);
+      border: 1px solid rgba(214, 177, 92, 0.45);
       border-radius: 6px;
       color: #ebd089;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
       flex-shrink: 0;
       cursor: pointer;
-      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mute-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: #ebd089;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
     }
     .mute-btn:hover {
       border-color: #f3d78a;
-      background: rgba(214, 177, 92, 0.12);
+      background: rgba(214, 177, 92, 0.14);
     }
-
-        .mute-btn.is-active {
+    .mute-btn.is-active {
       background: rgba(214, 177, 92, 0.25);
       border-color: #f3d78a;
-      color: #fff3cc;
+      box-shadow: 0 0 10px rgba(214, 177, 92, 0.3);
+    }
+    .mute-btn.is-active svg {
+      stroke: #fff3cc;
     }
 
 
@@ -369,8 +383,13 @@
             <span id="total-time">2:48</span>
           </div>
         </div>
-        <button class="mute-btn" id="mute-toggle" type="button" aria-label="Mute or Unmute">&#128266;</button>
-        <button class="mute-btn" id="loop-toggle" type="button" aria-label="Loop Track" title="Loop Lullaby">&#128257;</button>
+          <button class="mute-btn" id="mute-toggle" type="button" aria-label="Mute or Unmute" title="Mute / Unmute">
+          <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <button class="mute-btn" id="loop-toggle" type="button" aria-label="Loop Track" title="Loop Lullaby">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+
 
       </div>
     </div>
@@ -517,10 +536,14 @@
         player.currentTime = seekBar.value;
       });
 
+      var soundOnIcon = '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+      var soundOffIcon = '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+
       muteBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         player.muted = !player.muted;
-        muteBtn.innerHTML = player.muted ? "&#128263;" : "&#128266;";
+        muteBtn.innerHTML = player.muted ? soundOffIcon : soundOnIcon;
+        muteBtn.classList.toggle("is-active", player.muted);
       });
 
       function tryAutoplay() {
