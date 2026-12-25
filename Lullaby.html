@@ -252,6 +252,13 @@
       background: rgba(214, 177, 92, 0.12);
     }
 
+        .mute-btn.is-active {
+      background: rgba(214, 177, 92, 0.25);
+      border-color: #f3d78a;
+      color: #fff3cc;
+    }
+
+
     .lyrics {
       margin: 0 auto 26px auto;
       padding: 18px 16px;
@@ -363,6 +370,8 @@
           </div>
         </div>
         <button class="mute-btn" id="mute-toggle" type="button" aria-label="Mute or Unmute">&#128266;</button>
+        <button class="mute-btn" id="loop-toggle" type="button" aria-label="Loop Track" title="Loop Lullaby">&#128257;</button>
+
       </div>
     </div>
 
@@ -442,6 +451,20 @@
       var curTime = document.getElementById("current-time");
       var totTime = document.getElementById("total-time");
       var muteBtn = document.getElementById("mute-toggle");
+
+            if ("mediaSession" in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: "Ma petite Corbelle",
+          artist: "TheHouseOfInkandGold",
+          album: "The House of Prince: Echoes of Darkness",
+          artwork: [
+            { src: "https://github.io", sizes: "512x512", type: "image/png" }
+          ]
+        });
+        navigator.mediaSession.setActionHandler("play", function () { player.play(); });
+        navigator.mediaSession.setActionHandler("pause", function () { player.pause(); });
+      }
+
 
       var playIcon = '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>';
       var pauseIcon = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
@@ -525,6 +548,14 @@
       document.addEventListener("touchstart", tryAutoplay);
       document.addEventListener("keydown", tryAutoplay);
     })();
+
+            var loopBtn = document.getElementById("loop-toggle");
+      loopBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        player.loop = !player.loop;
+        loopBtn.classList.toggle("is-active", player.loop);
+      });
+
   </script>
 
 
