@@ -195,7 +195,7 @@
       line-height: 1;
     }
 
-    .seek-bar {
+        .seek-bar {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
@@ -205,26 +205,29 @@
       outline: none;
       cursor: pointer;
     }
+    .seek-bar::-webkit-slider-runnable-track {
+      height: 5px;
+      background: transparent;
+      border-radius: 999px;
+    }
+    .seek-bar::-moz-range-track {
+      height: 5px;
+      background: transparent;
+      border-radius: 999px;
+    }
     .seek-bar::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 14px;
       height: 14px;
+      margin-top: -4.5px;
       border-radius: 50%;
       background: #f5df9e;
       border: 2px solid #071426;
       box-shadow: 0 0 8px rgba(235, 208, 137, 0.8);
       cursor: pointer;
     }
-    .seek-bar::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #f5df9e;
-      border: 2px solid #071426;
-      box-shadow: 0 0 8px rgba(235, 208, 137, 0.8);
-      cursor: pointer;
-    }
+
     .time-row {
       display: flex;
       justify-content: space-between;
@@ -461,7 +464,7 @@
     </footer>
   </main>
 
-    <script>
+  <script>
     (function () {
       var player = document.getElementById("lullaby-player");
       var hint = document.getElementById("play-hint");
@@ -470,6 +473,7 @@
       var curTime = document.getElementById("current-time");
       var totTime = document.getElementById("total-time");
       var muteBtn = document.getElementById("mute-toggle");
+      var loopBtn = document.getElementById("loop-toggle");
 
       if ("mediaSession" in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -484,8 +488,6 @@
         navigator.mediaSession.setActionHandler("pause", function () { player.pause(); });
       }
 
-
-
       var playIcon = '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>';
       var pauseIcon = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
 
@@ -494,6 +496,11 @@
         var m = Math.floor(sec / 60);
         var s = Math.floor(sec % 60);
         return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function updateFill(val, max) {
+        var pct = max > 0 ? (val / max) * 100 : 0;
+        seekBar.style.background = "linear-gradient(to right, #e5c370 0%, #e5c370 " + pct + "%, rgba(214, 177, 92, 0.25) " + pct + "%, rgba(214, 177, 92, 0.25) 100%)";
       }
 
       function syncState() {
@@ -510,15 +517,14 @@
       player.addEventListener("loadedmetadata", function () {
         totTime.textContent = formatTime(player.duration);
         seekBar.max = player.duration || 100;
+        updateFill(player.currentTime, seekBar.max);
       });
 
       player.addEventListener("timeupdate", function () {
         curTime.textContent = formatTime(player.currentTime);
         if (!seekBar.matches(":active")) {
           seekBar.value = player.currentTime;
-        var pct = player.duration ? (player.currentTime / player.duration) * 100 : 0;
-        seekBar.style.background = "linear-gradient(to right, #e5c370 0%, #e5c370 " + pct + "%, rgba(214, 177, 92, 0.25) " + pct + "%, rgba(214, 177, 92, 0.25) 100%)";
-
+          updateFill(player.currentTime, player.duration);
         }
       });
 
@@ -537,6 +543,7 @@
 
       seekBar.addEventListener("input", function () {
         player.currentTime = seekBar.value;
+        updateFill(seekBar.value, seekBar.max);
       });
 
       var soundOnIcon = '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
@@ -547,6 +554,12 @@
         player.muted = !player.muted;
         muteBtn.innerHTML = player.muted ? soundOffIcon : soundOnIcon;
         muteBtn.classList.toggle("is-active", player.muted);
+      });
+
+      loopBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        player.loop = !player.loop;
+        loopBtn.classList.toggle("is-active", player.loop);
       });
 
       function tryAutoplay() {
@@ -575,15 +588,8 @@
       document.addEventListener("touchstart", tryAutoplay);
       document.addEventListener("keydown", tryAutoplay);
     })();
-
-            var loopBtn = document.getElementById("loop-toggle");
-      loopBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        player.loop = !player.loop;
-        loopBtn.classList.toggle("is-active", player.loop);
-      });
-
   </script>
+
 
 
 
