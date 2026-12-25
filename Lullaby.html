@@ -237,12 +237,16 @@
 
     <div class="divider">&#10022;</div>
 
-    <div class="player-wrap">
+    <div class="player-wrap" id="player-box">
+      <p id="play-hint" style="font-size: 12px; color: #ebd089; margin-bottom: 8px; letter-spacing: 1px;">
+        &#10022; Tap anywhere or press Play to listen &#10022;
+      </p>
       <audio id="lullaby-player" controls autoplay preload="auto">
         <source src="Ma_Petite_Corbelle.mp3" type="audio/mpeg">
         Your browser does not support the audio player.
       </audio>
     </div>
+
 
     <div class="lyrics">
             <p class="fr">Ma petite Corbelle,</p>
@@ -310,14 +314,24 @@
   </main>
 
   <script>
-    window.addEventListener("DOMContentLoaded", function () {
+    (function () {
       var player = document.getElementById("lullaby-player");
-      player.play().catch(function () {
-        document.addEventListener("click", function () {
-          player.play();
-        }, { once: true });
-      });
-    });
+      var hint = document.getElementById("play-hint");
+
+      function hideHint() {
+        if (hint) hint.style.display = "none";
+      }
+
+      player.addEventListener("play", hideHint);
+
+      function startAudio() {
+        player.play().then(hideHint).catch(function () {});
+      }
+
+      startAudio();
+      document.addEventListener("pointerdown", startAudio, { once: true });
+    })();
   </script>
+
 </body>
 </html>
