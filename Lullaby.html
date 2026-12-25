@@ -452,18 +452,19 @@
       var totTime = document.getElementById("total-time");
       var muteBtn = document.getElementById("mute-toggle");
 
-            if ("mediaSession" in navigator) {
+      if ("mediaSession" in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: "Ma petite Corbelle",
           artist: "TheHouseOfInkandGold",
           album: "The House of Prince: Echoes of Darkness",
           artwork: [
-            { src: "https://github.io", sizes: "512x512", type: "image/png" }
+            { src: new URL("corbelle-cover.png", window.location.href).href, sizes: "512x512", type: "image/png" }
           ]
         });
         navigator.mediaSession.setActionHandler("play", function () { player.play(); });
         navigator.mediaSession.setActionHandler("pause", function () { player.pause(); });
       }
+
 
 
       var playIcon = '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>';
