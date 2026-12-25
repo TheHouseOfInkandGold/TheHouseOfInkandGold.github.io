@@ -149,11 +149,26 @@
     .lyrics {
       margin: 0 auto 26px auto;
       padding: 18px 16px;
+      max-height: 220px;
+      overflow-y: auto;
       background: rgba(8, 24, 48, 0.65);
-      border-top: 1px solid rgba(214, 177, 92, 0.4);
-      border-bottom: 1px solid rgba(214, 177, 92, 0.4);
+      border: 1px solid rgba(214, 177, 92, 0.35);
+      border-radius: 8px;
       font-size: 15px;
       line-height: 1.6;
+      scrollbar-width: thin;
+      scrollbar-color: #c89d42 rgba(8, 24, 48, 0.65);
+    }
+    .lyrics::-webkit-scrollbar {
+      width: 6px;
+    }
+    .lyrics::-webkit-scrollbar-track {
+      background: rgba(8, 24, 48, 0.65);
+      border-radius: 6px;
+    }
+    .lyrics::-webkit-scrollbar-thumb {
+      background: #c89d42;
+      border-radius: 6px;
     }
     .fr {
       font-style: italic;
@@ -162,7 +177,7 @@
     .en {
       font-size: 13px;
       color: #9eb6d8;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .en:last-child {
       margin-bottom: 0;
@@ -223,23 +238,61 @@
     <div class="divider">&#10022;</div>
 
     <div class="player-wrap">
-      <audio controls preload="auto">
+      <audio id="lullaby-player" controls autoplay preload="auto">
         <source src="Ma_Petite_Corbelle.mp3" type="audio/mpeg">
-        <source src="https://githubusercontent.com" type="audio/mpeg">
         Your browser does not support the audio player.
       </audio>
     </div>
 
-
     <div class="lyrics">
-      <p class="fr">Ma petite Corbelle,</p>
+            <p class="fr">Ma petite Corbelle,</p>
       <p class="en">(My little Raven,)</p>
-      <p class="fr">Ma toute petite,</p>
-      <p class="en">(My tiniest one,)</p>
+      <p class="fr">Ma toute petite.</p>
+      <p class="en">(My tiniest one.)</p>
       <p class="fr">Il est un monde dehors,</p>
       <p class="en">(There is a world outside,)</p>
       <p class="fr">Bien au-del&agrave; de toi.</p>
       <p class="en">(Far beyond you.)</p>
+      <p class="fr">Mais dors entre mes bras,</p>
+      <p class="en">(But sleep in my arms,)</p>
+      <p class="fr">Loin de tout le mal.</p>
+      <p class="en">(Far from all harm.)</p>
+      <p class="fr">Quand viendra le matin,</p>
+      <p class="en">(When morning comes,)</p>
+      <p class="fr">Le vent chantera.</p>
+      <p class="en">(The wind will sing.)</p>
+      <p class="fr">Les ombres passeront,</p>
+      <p class="en">(The shadows will pass,)</p>
+      <p class="fr">Sans jamais te voir.</p>
+      <p class="en">(Without ever seeing you.)</p>
+      <p class="fr">Car mon c&oelig;ur veillera,</p>
+      <p class="en">(For my heart will watch over you,)</p>
+      <p class="fr">Jusqu&rsquo;&agrave; ton r&eacute;veil.</p>
+      <p class="en">(Until you awaken.)</p>
+      <p class="fr">Si les &eacute;toiles pleurent,</p>
+      <p class="en">(If the stars should cry,)</p>
+      <p class="fr">N&rsquo;aie donc pas peur.</p>
+      <p class="en">(Do not be afraid.)</p>
+      <p class="fr">La nuit n&rsquo;est qu&rsquo;un voile,</p>
+      <p class="en">(The night is only a veil,)</p>
+      <p class="fr">Que l&rsquo;aube emportera.</p>
+      <p class="en">(That dawn will carry away.)</p>
+      <p class="fr">Ferme tes jolis yeux,</p>
+      <p class="en">(Close your beautiful eyes,)</p>
+      <p class="fr">Et r&ecirc;ve en paix.</p>
+      <p class="en">(And dream in peace.)</p>
+      <p class="fr">Ma petite Corbelle,</p>
+      <p class="en">(My little Raven,)</p>
+      <p class="fr">Mon plus doux espoir.</p>
+      <p class="en">(My sweetest hope.)</p>
+      <p class="fr">Quand je ne serai plus,</p>
+      <p class="en">(When I am no longer here,)</p>
+      <p class="fr">Souviens-toi de moi.</p>
+      <p class="en">(Remember me.)</p>
+      <p class="fr">L&rsquo;amour d&rsquo;une m&egrave;re</p>
+      <p class="en">(A mother&rsquo;s love)</p>
+      <p class="fr">Ne meurt jamais.</p>
+      <p class="en">(Never dies.)</p>
     </div>
 
     <div class="links">
@@ -255,5 +308,16 @@
       &copy; TheHouseOfInkandGold &bull; Official Soundtrack
     </footer>
   </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      var player = document.getElementById("lullaby-player");
+      player.play().catch(function () {
+        document.addEventListener("click", function () {
+          player.play();
+        }, { once: true });
+      });
+    });
+  </script>
 </body>
 </html>
