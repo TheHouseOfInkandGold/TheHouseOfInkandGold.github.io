@@ -420,7 +420,7 @@
     </div>
 
     <div class="links">
-      <a class="btn btn-primary" href="https://archiveofourown.org/works/94658421">
+      <a class="btn btn-primary" href="https://archiveofourown.org/works/94658421/chapters/263113926">
         Return to the Story on AO3
       </a>
       <a class="btn btn-secondary" href="index.html">
@@ -433,7 +433,7 @@
     </footer>
   </main>
 
-   <script>
+    <script>
     (function () {
       var player = document.getElementById("lullaby-player");
       var hint = document.getElementById("play-hint");
@@ -443,15 +443,15 @@
       var totTime = document.getElementById("total-time");
       var muteBtn = document.getElementById("mute-toggle");
 
+      var playIcon = '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>';
+      var pauseIcon = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
+
       function formatTime(sec) {
         if (!isFinite(sec)) return "0:00";
         var m = Math.floor(sec / 60);
         var s = Math.floor(sec % 60);
         return m + ":" + (s < 10 ? "0" : "") + s;
       }
-
-      var playIcon = '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>';
-      var pauseIcon = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
 
       function syncState() {
         if (player.paused) {
@@ -463,7 +463,6 @@
           if (hint) hint.style.display = "none";
         }
       }
-
 
       player.addEventListener("loadedmetadata", function () {
         totTime.textContent = formatTime(player.duration);
@@ -500,14 +499,34 @@
         muteBtn.innerHTML = player.muted ? "&#128263;" : "&#128266;";
       });
 
-      function startAudio() {
-        player.play().then(syncState).catch(function () {});
+      function tryAutoplay() {
+        var promise = player.play();
+        if (promise !== undefined) {
+          promise.then(function () {
+            syncState();
+            removeUnlockListeners();
+          }).catch(function () {});
+        }
       }
 
-      startAudio();
-      document.addEventListener("pointerdown", startAudio, { once: true });
+      function removeUnlockListeners() {
+        document.removeEventListener("pointerdown", tryAutoplay);
+        document.removeEventListener("touchstart", tryAutoplay);
+        document.removeEventListener("keydown", tryAutoplay);
+      }
+
+      window.addEventListener("load", tryAutoplay);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && player.paused && player.currentTime === 0) {
+          tryAutoplay();
+        }
+      });
+      document.addEventListener("pointerdown", tryAutoplay);
+      document.addEventListener("touchstart", tryAutoplay);
+      document.addEventListener("keydown", tryAutoplay);
     })();
   </script>
+
 
 
 </body>
