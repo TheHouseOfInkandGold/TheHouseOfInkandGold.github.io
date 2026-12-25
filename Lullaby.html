@@ -516,6 +516,9 @@
         curTime.textContent = formatTime(player.currentTime);
         if (!seekBar.matches(":active")) {
           seekBar.value = player.currentTime;
+        var pct = player.duration ? (player.currentTime / player.duration) * 100 : 0;
+        seekBar.style.background = "linear-gradient(to right, #e5c370 0%, #e5c370 " + pct + "%, rgba(214, 177, 92, 0.25) " + pct + "%, rgba(214, 177, 92, 0.25) 100%)";
+
         }
       });
 
