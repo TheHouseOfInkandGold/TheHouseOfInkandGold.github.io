@@ -1,215 +1,71 @@
-#workskin .parchment-box {
-  position: relative;
-  background-color: #ebe0c9;
-  background-image: radial-gradient(circle at center, #f5ede0 0%, #e5d6b8 72%, #cbb58c 100%);
-  color: #18222f;
-  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  max-width: 780px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 2.5em auto !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding: 4em 3.5em;
-  border: 4px solid #0b2240;
-  border-radius: 10px;
-  box-shadow: 0 0 0 3px #b8913d,
-    0 0 0 6px #07172e,
-    0 24px 60px rgba(2, 8, 18, 0.75),
-    inset 0 0 0 2px #c89d42,
-    inset 0 0 0 10px rgba(244, 236, 220, 0.45),
-    inset 0 0 0 11px rgba(214, 177, 92, 0.65),
-    inset 0 0 55px rgba(130, 98, 46, 0.32);
-  line-height: 1.85;
-  font-size: 1.05em;
-}
-
-#workskin .parchment-box::before,
-#workskin .parchment-box::after {
-  content: "✦ ─── ❖ ─── ✦";
-  display: block;
-  text-align: center;
-  color: #b8913d;
-  font-size: 0.95em;
-  letter-spacing: 0.35em;
-  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.8);
-}
-
-#workskin .parchment-box::before {
-  margin: -2.6em auto 2em auto;
-}
-
-#workskin .parchment-box::after {
-  margin: 2.5em auto -2.6em auto;
-}
-
-#workskin .royal-header {
-  text-align: center;
-  margin-bottom: 2.5em;
-  padding-bottom: 1.4em;
-  border-bottom: 1px solid #b8913d;
-}
-
-#workskin .royal-kicker {
-  display: block;
-  font-size: 0.85em;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: #0d2b52;
-  margin-bottom: 0.35em;
-}
-
-#workskin .royal-title {
-  font-size: 2em;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #0b2240;
-  text-shadow: 1px 1px 0px #e5c370;
-  margin: 0.15em 0;
-  line-height: 1.25;
-}
-
-#workskin .crest-divider {
-  text-align: center;
-  color: #b8913d;
-  font-size: 1.15em;
-  letter-spacing: 0.45em;
-  margin: 2.2em 0;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-#workskin .dropcap::first-letter {
-  float: left;
-  font-size: 3.6em;
-  line-height: 0.82;
-  padding: 0.08em 0.18em 0.04em 0;
-  color: #0b2240;
-  font-weight: bold;
-  text-shadow: 2px 2px 0px #c89d42;
-}
-
-#workskin .grimoire-passage {
-  background-color: rgba(203, 181, 140, 0.35);
-  border-left: 3px solid #8c6923;
-  border-right: 3px solid #8c6923;
-  border-top: 1px solid #b8913d;
-  border-bottom: 1px solid #b8913d;
-  border-radius: 6px;
-  padding: 1.4em 2em;
-  margin: 1.8em 1.2em;
-  color: #3a2312;
-  font-family: "Snell Roundhand", "Apple Chancery", "Zapfino", "Edwardian Script ITC", "Kunstler Script", "Vivaldi", "Monotype Corsiva", "URW Chancery L", "Free Chancery", "Brush Script MT", cursive;
-  font-size: 1.35em;
-  line-height: 1.75;
-  letter-spacing: 0.04em;
-  box-shadow: inset 0 0 20px rgba(124, 92, 32, 0.15);
-}
-
-#workskin .grimoire-passage p {
-  margin: 0.7em 0;
-}
-
-#workskin .ominous-ending {
-  text-align: center;
-  font-weight: bold;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #0b2240;
-  margin-top: 2em;
-  text-shadow: 0 1px 0 #e5c370;
-}
-
-#workskin .ominous-ending-prose {
-  margin-top: 2em;
-  padding-top: 1.5em;
-  border-top: 1px solid rgba(184, 145, 61, 0.6);
-  font-style: italic;
-  color: #0b2240;
-}
-
-#workskin .parchment-box {
-  padding: 3em 1.3em;
-  margin: 1.5em auto !important;
-}
-
-#workskin .motto-seal {
-  margin: 1.5em auto 0.2em auto;
-  padding: 0.7em 1em;
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  box-sizing: border-box;
-  background-color: rgba(184, 145, 61, 0.14);
-  border-top: 1px solid #b8913d;
-  border-bottom: 1px solid #b8913d;
-  border-left: none;
-  border-right: none;
-  border-radius: 4px;
-  box-shadow: none;
-  text-align: center;
-}
-
-#workskin .motto-kicker {
-  display: none;
-}
-
-#workskin .motto-text {
-  margin: 0;
-  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  font-size: 0.92em;
-  font-style: italic;
-  font-weight: bold;
-  letter-spacing: 0.14em;
-  color: #0b2240;
-  text-shadow: none;
-}
-
-#workskin .parchment-box::before,
-#workskin .parchment-box::after {
-  font-size: 0.75em;
-  letter-spacing: 0.15em;
-}
-
-#workskin .royal-title {
-  font-size: 1.5em;
-  letter-spacing: 0.08em;
-}
-
-#workskin .grimoire-passage {
-  margin: 1.4em 0.3em;
-  padding: 1em 1.1em;
-}
-
-#workskin .author-note-box {
-  position: relative;
-  background-color: #ebe0c9;
-  background-image: radial-gradient(circle at center, #f5ede0 0%, #e5d6b8 75%, #cbb58c 100%);
-  color: #18222f;
-  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  max-width: 780px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 1.5em auto !important;
-  padding: 2.4em 3em;
-  border: 3px solid #0b2240;
-  border-radius: 10px;
-  box-shadow: 0 0 0 2px #b8913d,
-    0 0 0 4px #07172e,
-    0 24px 60px rgba(2, 8, 18, 0.75),
-    inset 0 0 35px rgba(130, 98, 46, 0.25);
-  text-align: center;
-  line-height: 1.75;
-}
-
-#workskin .notes.module,
-#workskin .notes .userstuff {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  width: 100% !important;
+#workskin {
+  background-color: #051224;
+  background-image: radial-gradient(circle at 3px 6%, rgba(255,244,214,0.9) 0px, rgba(255,244,214,0) 1.5px),
+    radial-gradient(circle at 3px 14%, rgba(235,208,137,0.85) 0px, rgba(235,208,137,0) 2px),
+    radial-gradient(circle at 3px 23%, rgba(255,255,255,0.75) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 31%, rgba(245,223,158,0.85) 0px, rgba(245,223,158,0) 1.8px),
+    radial-gradient(circle at 3px 41%, rgba(255,244,214,0.8) 0px, rgba(255,244,214,0) 1.5px),
+    radial-gradient(circle at 3px 52%, rgba(235,208,137,0.9) 0px, rgba(235,208,137,0) 2.2px),
+    radial-gradient(circle at 3px 63%, rgba(255,255,255,0.7) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 74%, rgba(245,223,158,0.8) 0px, rgba(245,223,158,0) 1.6px),
+    radial-gradient(circle at 3px 85%, rgba(255,244,214,0.85) 0px, rgba(255,244,214,0) 1.8px),
+    radial-gradient(circle at 3px 94%, rgba(235,208,137,0.75) 0px, rgba(235,208,137,0) 1.4px),
+    radial-gradient(circle at 3px 9%, rgba(255,255,255,0.7) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 19%, rgba(235,208,137,0.8) 0px, rgba(235,208,137,0) 1.6px),
+    radial-gradient(circle at 3px 7%, rgba(255,244,214,0.85) 0px, rgba(255,244,214,0) 1.8px),
+    radial-gradient(circle at 3px 16%, rgba(255,255,255,0.65) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 5%, rgba(235,208,137,0.9) 0px, rgba(235,208,137,0) 2px),
+    radial-gradient(circle at 3px 14%, rgba(255,244,214,0.75) 0px, rgba(255,244,214,0) 1.4px),
+    radial-gradient(circle at 3px 8%, rgba(245,223,158,0.85) 0px, rgba(245,223,158,0) 1.8px),
+    radial-gradient(circle at 3px 18%, rgba(255,255,255,0.7) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 10%, rgba(235,208,137,0.9) 0px, rgba(235,208,137,0) 2px),
+    radial-gradient(circle at 3px 7%, rgba(255,244,214,0.85) 0px, rgba(255,244,214,0) 1.6px),
+    radial-gradient(circle at 3px 15%, rgba(235,208,137,0.85) 0px, rgba(235,208,137,0) 2px),
+    radial-gradient(circle at 3px 26%, rgba(255,255,255,0.75) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 37%, rgba(245,223,158,0.85) 0px, rgba(245,223,158,0) 1.8px),
+    radial-gradient(circle at 3px 48%, rgba(255,244,214,0.8) 0px, rgba(255,244,214,0) 1.5px),
+    radial-gradient(circle at 3px 59%, rgba(235,208,137,0.9) 0px, rgba(235,208,137,0) 2.2px),
+    radial-gradient(circle at 3px 70%, rgba(255,255,255,0.75) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 81%, rgba(245,223,158,0.85) 0px, rgba(245,223,158,0) 1.8px),
+    radial-gradient(circle at 3px 91%, rgba(255,244,214,0.8) 0px, rgba(255,244,214,0) 1.5px),
+    radial-gradient(circle at 3px 96%, rgba(235,208,137,0.8) 0px, rgba(235,208,137,0) 1.6px),
+    radial-gradient(circle at 3px 44%, rgba(255,244,214,0.75) 0px, rgba(255,244,214,0) 1.4px),
+    radial-gradient(circle at 3px 67%, rgba(235,208,137,0.8) 0px, rgba(235,208,137,0) 1.6px),
+    radial-gradient(circle at 3px 89%, rgba(255,255,255,0.7) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 92%, rgba(235,208,137,0.85) 0px, rgba(235,208,137,0) 1.8px),
+    radial-gradient(circle at 3px 95%, rgba(255,244,214,0.75) 0px, rgba(255,244,214,0) 1.4px),
+    radial-gradient(circle at 3px 91%, rgba(235,208,137,0.85) 0px, rgba(235,208,137,0) 1.8px),
+    radial-gradient(circle at 3px 84%, rgba(255,255,255,0.7) 0px, rgba(255,255,255,0) 1.2px),
+    radial-gradient(circle at 3px 61%, rgba(245,223,158,0.8) 0px, rgba(245,223,158,0) 1.6px),
+    radial-gradient(circle at 3px 36%, rgba(255,244,214,0.75) 0px, rgba(255,244,214,0) 1.4px),
+    radial-gradient(circle at 3px 28%, rgba(235,208,137,0.75) 0px, rgba(235,208,137,0) 1.4px),
+    radial-gradient(circle at 3px 27%, rgba(255,244,214,0.75) 0px, rgba(255,244,214,0) 1.4px),
+    radial-gradient(circle at 20% 20%, rgba(45,95,165,0.22) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(30,75,140,0.25) 0%, transparent 50%),
+    radial-gradient(circle at top, #0d2b52 0%, #051224 100%);
+  background-size: 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px,
+    6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px,
+    6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px,
+    6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px,
+    6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px, 6px 750px,
+    100% 100%, 100% 100%, 100% 100%;
+  background-position: 4% 0, 11% 0, 7% 0, 15% 0, 5% 0, 13% 0, 8% 0, 16% 0, 6% 0, 12% 0,
+    22% 0, 29% 0, 35% 0, 42% 0, 49% 0, 56% 0, 64% 0, 71% 0, 78% 0, 85% 0,
+    93% 0, 88% 0, 95% 0, 86% 0, 94% 0, 87% 0, 93% 0, 85% 0, 95% 0, 24% 0,
+    21% 0, 26% 0, 38% 0, 52% 0, 66% 0, 76% 0, 79% 0, 77% 0, 31% 0, 69% 0,
+    0 0, 0 0, 0 0;
+  background-repeat: repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y,
+    repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y,
+    repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y,
+    repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y,
+    repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y,
+    no-repeat, no-repeat, no-repeat;
   max-width: 100% !important;
+  padding: 2em 2.5em;
+  border: 1px solid rgba(214, 177, 92, 0.45);
+  border-radius: 10px;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 #workskin .preface,
@@ -227,9 +83,201 @@
   box-sizing: border-box !important;
 }
 
-#workskin .motto-text {
+#workskin .preface,
+#workskin .preface .module,
+#workskin .notes,
+#workskin .summary,
+#workskin .userstuff {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(214, 177, 92, 0.35);
+}
+
+#workskin .preface {
+  color: #f3ebd8;
+}
+
+#workskin .preface,
+#workskin .preface .module,
+#workskin .preface h3.heading,
+#workskin .preface blockquote.userstuff {
+  border: none !important;
+}
+
+#workskin .preface h3.heading {
+  color: #ebd089;
+}
+
+#workskin .preface h2.title {
+  color: #e5c370 !important;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-weight: normal;
+  font-size: 1.55em !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 100%;
   overflow-wrap: normal;
   word-break: normal;
+  margin: 0.4em auto 0.3em auto;
+  text-shadow: 0 2px 10px rgba(2, 8, 18, 0.65);
+}
+
+#workskin .preface h3.byline,
+#workskin .preface h3.byline a {
+  color: #9eb6d8 !important;
+  font-style: italic;
+  font-weight: normal;
+  font-size: 0.95em !important;
+  text-align: center;
+  border-bottom: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#workskin .preface h3.byline a:hover {
+  color: #f5df9e !important;
+}
+
+#workskin .preface h3.byline {
+  border-bottom: 1px solid rgba(214, 177, 92, 0.45) !important;
+  margin: 0 0 2em 0 !important;
+  padding-bottom: 1em;
+}
+
+#workskin .preface .summary.module,
+#workskin .notes h3.heading,
+#workskin .chapter.preface h3.title,
+#workskin hr.gold-line {
+  display: none;
+}
+
+#workskin .chapter.preface {
+  margin-top: 2.5em !important;
+  padding-top: 2.5em !important;
+}
+
+#workskin .cover-page {
+  max-width: 780px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  padding: 0;
+  text-align: center;
+}
+
+#workskin .note-cover {
+  max-width: 780px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  text-align: center;
+}
+
+#workskin .cover-img,
+#workskin .cover-img-frameless {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto !important;
+  border-radius: 10px;
+}
+
+#workskin .cover-img {
+  width: 100% !important;
+  max-width: 560px !important;
+  box-sizing: border-box !important;
+  border: 4px solid #0b2240;
+  box-shadow: 0 0 0 3px #b8913d,
+    0 0 0 6px #07172e,
+    0 24px 60px rgba(2, 8, 18, 0.75);
+}
+
+#workskin .cover-img-frameless {
+  border: none;
+  box-shadow: 0 24px 60px rgba(2, 8, 18, 0.75);
+}
+
+#workskin .cover-summary {
+  width: 100% !important;
+  max-width: 560px !important;
+  box-sizing: border-box !important;
+  margin: 2em auto 0 auto !important;
+  padding: 1.6em 2em;
+  background-color: #ebe0c9;
+  background-image: radial-gradient(circle at center, #f5ede0 0%, #e5d6b8 75%, #cbb58c 100%);
+  border: 4px solid #0b2240;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #b8913d,
+    0 0 0 6px #07172e,
+    0 24px 60px rgba(2, 8, 18, 0.75);
+  color: #18222f;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  text-align: center;
+  line-height: 1.75;
+}
+
+#workskin .cover-summary .cover-summary-title {
+  margin: 0 0 0.8em 0;
+  padding-bottom: 0.15em;
+  border-bottom: 5px double #2a3038;
+  color: #0b2240;
+  font-family: Georgia, serif;
+  font-size: 1.45em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-shadow: 1px 1px 0 #e5c370;
+}
+
+#workskin .author-note-box {
+  position: relative;
+  background-color: #ebe0c9;
+  background-image: radial-gradient(circle at center, #f5ede0 0%, #e5d6b8 75%, #cbb58c 100%);
+  color: #18222f;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  max-width: 780px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2.5em auto !important;
+  padding: 1.8em 1.2em;
+  border: 3px solid #0b2240;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #b8913d,
+    0 0 0 4px #07172e,
+    0 24px 60px rgba(2, 8, 18, 0.75),
+    inset 0 0 35px rgba(130, 98, 46, 0.25);
+  text-align: center;
+  line-height: 1.75;
+}
+
+#workskin .chapter.preface {
+  padding-top: 0 !important;
+}
+
+#workskin .chapter.preface .notes.module {
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+#workskin hr.cover-divider {
+  display: block;
+  width: 100%;
+  height: 0;
+  margin: 2.5em 0;
+  border: none;
+  border-top: 1px solid rgba(214, 177, 92, 0.45);
+}
+
+#workskin .chapter.preface .end.notes.module {
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+#workskin .author-note-box {
+  margin-top: 0 !important;
 }
 
 #workskin .note-kicker {
@@ -289,35 +337,108 @@
   margin: 0.55em 0;
 }
 
-#workskin .author-note-box {
-  padding: 1.8em 1.2em;
-}
-
-#workskin .skin-png {
+#workskin .motto-seal {
+  margin: 1.5em auto 0.2em auto;
+  padding: 0.7em 1em;
   display: block;
-  max-width: 280px;
-  width: 65%;
-  height: auto;
-  margin: 1.2em auto 1.6em auto !important;
+  width: fit-content;
+  max-width: 100%;
   box-sizing: border-box;
-  border: 0px solid #b8913d;
-  box-shadow: 0 0 0 0px #0b2240,
-    0 0px 0px rgba(2, 8, 18, 0.35);
+  background-color: rgba(184, 145, 61, 0.14);
+  border-top: 1px solid #b8913d;
+  border-bottom: 1px solid #b8913d;
+  border-left: none;
+  border-right: none;
+  border-radius: 4px;
+  box-shadow: none;
+  text-align: center;
 }
 
-#workskin .skin-png-clean {
+#workskin .motto-kicker {
+  display: none;
+}
+
+#workskin .motto-text {
+  margin: 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 0.92em;
+  font-style: italic;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  color: #0b2240;
+  text-shadow: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#workskin .parchment-box {
+  position: relative;
+  background-color: #ebe0c9;
+  background-image: radial-gradient(circle at center, #f5ede0 0%, #e5d6b8 72%, #cbb58c 100%);
+  color: #18222f;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  max-width: 780px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.5em auto !important;
+  padding: 3em 1.3em;
+  border: 4px solid #0b2240;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #b8913d,
+    0 0 0 6px #07172e,
+    0 24px 60px rgba(2, 8, 18, 0.75),
+    inset 0 0 0 2px #c89d42,
+    inset 0 0 0 10px rgba(244, 236, 220, 0.45),
+    inset 0 0 0 11px rgba(214, 177, 92, 0.65),
+    inset 0 0 55px rgba(130, 98, 46, 0.32);
+  line-height: 1.85;
+  font-size: 1.05em;
+}
+
+#workskin .parchment-box::before,
+#workskin .parchment-box::after {
+  content: "✦ ─── ❖ ─── ✦";
   display: block;
-  max-width: 280px;
-  width: 65%;
-  height: auto;
-  margin: 1.2em auto 1.6em auto !important;
-  box-sizing: border-box;
+  text-align: center;
+  color: #b8913d;
+  font-size: 0.75em;
+  letter-spacing: 0.15em;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.8);
 }
 
-#workskin .skin-png,
-#workskin .skin-png-clean {
-  max-width: 200px;
-  width: 75%;
+#workskin .parchment-box::before {
+  margin: -2.6em auto 2em auto;
+}
+
+#workskin .parchment-box::after {
+  margin: 2.5em auto -2.6em auto;
+}
+
+#workskin .royal-header {
+  text-align: center;
+  margin-bottom: 2.5em;
+  padding-bottom: 1.4em;
+  border-bottom: 1px solid #b8913d;
+}
+
+#workskin .royal-kicker {
+  display: block;
+  font-size: 0.85em;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #0d2b52;
+  margin-bottom: 0.35em;
+}
+
+#workskin .royal-title {
+  font-size: 1.5em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0b2240;
+  text-shadow: 1px 1px 0px #e5c370;
+  margin: 0.15em 0;
+  line-height: 1.25;
 }
 
 #workskin .header-date {
@@ -336,6 +457,80 @@
   letter-spacing: 0.14em;
   color: #0b2240;
   text-shadow: none;
+}
+
+#workskin .dropcap::first-letter {
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.82;
+  padding: 0.08em 0.18em 0.04em 0;
+  color: #0b2240;
+  font-weight: bold;
+  text-shadow: 2px 2px 0px #c89d42;
+}
+
+#workskin .crest-divider {
+  text-align: center;
+  color: #b8913d;
+  font-size: 1.15em;
+  letter-spacing: 0.45em;
+  margin: 2.2em 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+#workskin .grimoire-passage {
+  background-color: rgba(203, 181, 140, 0.35);
+  border-left: 3px solid #8c6923;
+  border-right: 3px solid #8c6923;
+  border-top: 1px solid #b8913d;
+  border-bottom: 1px solid #b8913d;
+  border-radius: 6px;
+  padding: 1em 1.1em;
+  margin: 1.4em 0.3em;
+  color: #3a2312;
+  font-family: "Snell Roundhand", "Apple Chancery", "Zapfino", "Edwardian Script ITC", "Kunstler Script", "Vivaldi", "Monotype Corsiva", "URW Chancery L", "Free Chancery", "Brush Script MT", cursive;
+  font-size: 1.35em;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 20px rgba(124, 92, 32, 0.15);
+}
+
+#workskin .grimoire-passage p {
+  margin: 0.7em 0;
+}
+
+#workskin .ominous-ending {
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b2240;
+  margin-top: 2em;
+  text-shadow: 0 1px 0 #e5c370;
+}
+
+#workskin .ominous-ending-prose {
+  margin-top: 2em;
+  padding-top: 1.5em;
+  border-top: 1px solid rgba(184, 145, 61, 0.6);
+  font-style: italic;
+  color: #0b2240;
+}
+
+#workskin .skin-png,
+#workskin .skin-png-clean {
+  display: block;
+  max-width: 200px;
+  width: 75%;
+  height: auto;
+  margin: 1.2em auto 1.6em auto !important;
+  box-sizing: border-box;
+}
+
+#workskin .skin-png {
+  border: 0px solid #b8913d;
+  box-shadow: 0 0 0 0px #0b2240,
+    0 0px 0px rgba(2, 8, 18, 0.35);
 }
 
 #workskin .summary-card {
@@ -372,7 +567,7 @@
 
 #workskin .lullaby-table {
   width: auto;
-  max-width: 92%;
+  max-width: 85%;
   margin: 1.8em auto !important;
   border-collapse: collapse;
   background: transparent !important;
@@ -383,11 +578,11 @@
 }
 
 #workskin .lullaby-table td {
-  padding: 0.24em 1.1em;
+  padding: 0.32em 0.55em;
   border: none !important;
   background: transparent !important;
   vertical-align: baseline;
-  line-height: 1.38;
+  line-height: 1.42;
 }
 
 #workskin .lullaby-table tr:first-child td {
@@ -399,153 +594,59 @@
 }
 
 #workskin .lullaby-fr {
+  width: 54%;
   text-align: right;
   font-style: italic;
-  font-size: 0.88em;
+  font-size: 0.94em;
   color: #0b2240;
-  white-space: nowrap;
-  padding-right: 0.85em !important;
+  white-space: normal;
+  padding-right: 0.65em !important;
 }
 
 #workskin .lullaby-en {
+  width: 46%;
   text-align: left;
   font-style: normal;
   font-size: 0.72em;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: #6b5632;
-  padding-left: 0.85em !important;
-  border-left: none !important;
+  padding-left: 0.65em !important;
+  border-left: 1px solid rgba(184, 145, 61, 0.35) !important;
 }
 
-#workskin .chapter.preface h3.title {
-  display: none;
-}
-
-#workskin .cover-page {
-  max-width: 780px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 2em auto !important;
-  padding: 0;
+#workskin .suno-link-wrap {
   text-align: center;
+  margin: 1.5em auto 0.8em auto;
 }
 
-#workskin .cover-img {
-  display: block;
-  width: 100%;
-  max-width: 720px;
-  height: auto;
-  margin: 0 auto !important;
-  border: 4px solid #0b2240;
-  border-radius: 10px;
-  box-shadow: 0 0 0 3px #b8913d,
-    0 0 0 6px #07172e,
-    0 24px 60px rgba(2, 8, 18, 0.75);
-}
-
-#workskin .cover-img-frameless {
-  display: block;
-  width: 100%;
-  max-width: 720px;
-  height: auto;
-  margin: 0 auto !important;
-  border: none;
-  border-radius: 10px;
-  box-shadow: 0 24px 60px rgba(2, 8, 18, 0.75);
-}
-
-#workskin .note-cover {
-  max-width: 780px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0 auto 1.6em auto !important;
-  text-align: center;
-}
-
-#workskin .cover-img {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  margin: 0 auto !important;
-  border: 4px solid #0b2240;
-  border-radius: 10px;
-  box-shadow: 0 0 0 3px #b8913d,
-    0 0 0 6px #07172e,
-    0 24px 60px rgba(2, 8, 18, 0.75);
-}
-
-#workskin .cover-img-frameless {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  margin: 0 auto !important;
-  border: none;
-  border-radius: 10px;
-  box-shadow: 0 24px 60px rgba(2, 8, 18, 0.75);
-}
-
-#workskin {
-  background-color: #051224;
-  background-image: radial-gradient(circle at 20% 20%, rgba(45, 95, 165, 0.22) 0%, transparent 45%),
-radial-gradient(circle at 80% 80%, rgba(30, 75, 140, 0.25) 0%, transparent 50%),
-radial-gradient(circle at top, #0d2b52 0%, #051224 100%);
-  max-width: 100% !important;
-  padding: 2em 2.5em;
-  border: 1px solid rgba(214, 177, 92, 0.45);
-  border-radius: 10px;
-  box-sizing: border-box;
-  box-shadow: 0 0 0 100vmax #051224;
-}
-
-#workskin .preface,
-#workskin .preface .module,
-#workskin .notes,
-#workskin .summary,
-#workskin .userstuff {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-color: rgba(214, 177, 92, 0.35);
-}
-
-#workskin .preface h3.heading {
-  border-bottom: 1px solid rgba(214, 177, 92, 0.45) !important;
-  color: #ebd089;
-}
-
-#workskin .preface {
-  color: #f3ebd8;
-}
-
-#workskin .preface h2.title {
-  color: #e5c370 !important;
+#workskin a.suno-btn,
+#workskin a.suno-btn:visited {
+  display: inline-block;
+  padding: 0.5em 1.4em;
+  background-color: rgba(184, 145, 61, 0.14);
+  color: #0b2240 !important;
+  border: 1px solid rgba(184, 145, 61, 0.65);
+  border-radius: 5px;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  font-weight: normal;
-  font-size: 1.55em !important;
-  line-height: 1.35 !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
-  max-width: 100%;
-  overflow-wrap: normal;
-  word-break: normal;
-  margin: 0.4em auto 0.3em auto;
-  text-shadow: 0 2px 10px rgba(2, 8, 18, 0.65);
-}
-
-#workskin .preface h3.byline,
-#workskin .preface h3.byline a {
-  color: #9eb6d8 !important;
+  font-size: 0.86em;
+  font-weight: bold;
   font-style: italic;
-  font-weight: normal;
-  font-size: 0.95em !important;
-  text-align: center;
-  border-bottom: none;
-  overflow-wrap: normal;
-  word-break: normal;
+  letter-spacing: 0.08em;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(184, 145, 61, 0.65) !important;
+  box-shadow: none;
 }
 
-#workskin .preface h3.byline a:hover {
-  color: #f5df9e !important;
+#workskin a.suno-btn:hover {
+  background-color: rgba(184, 145, 61, 0.25);
+  color: #07172e !important;
+  border-color: #9e782f !important;
+}
+
+#workskin .suno-hint {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  font-style: italic;
+  color: #6b5632;
 }
