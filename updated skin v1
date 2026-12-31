@@ -1220,7 +1220,7 @@
   border-color: #f3d78a;
 }
 
-#workskin .letter-paper .copyright-seal .letter-salutation {
+#workskin .letter-body .letter-salutation {
   padding-left: 0;
 }
 
@@ -1264,13 +1264,16 @@
 #workskin .envelope-address {
   display: block;
   position: absolute;
-  top: 34%;
+  top: 28%;
   left: 0;
   width: 100%;
   color: #0b2240;
-  font-family: "Snell Roundhand", "Apple Chancery", "Monotype Corsiva", "URW Chancery L", "Brush Script MT", cursive;
-  font-size: 1.35em;
-  line-height: 1.7;
+  font-family: "IM Fell English", "Goudy Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-variant: small-caps;
+  font-size: 1.6em;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  text-align: left;
 }
 
 #workskin .flip-hint {
@@ -1285,4 +1288,24 @@
   font-weight: bold;
   font-style: italic;
   letter-spacing: 0.1em;
+}
+
+#workskin .addr-1,
+#workskin .addr-2,
+#workskin .addr-3,
+#workskin .addr-4 {
+  display: block;
+  padding-left: 14%;
+}
+
+#workskin .addr-2 {
+  padding-left: 20%;
+}
+
+#workskin .addr-3 {
+  padding-left: 28%;
+}
+
+#workskin .addr-4 {
+  padding-left: 36%;
 }
